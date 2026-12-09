@@ -1,0 +1,4 @@
+- Never read, display, log, copy, or commit `.env` files.
+- Use `.env.example` to discover required environment variable names.
+- Treat API keys and credentials as secrets.
+- Do not print resolved settings if they contain sensitive values.

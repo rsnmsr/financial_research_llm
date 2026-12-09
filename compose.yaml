@@ -1,0 +1,53 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    container_name: financial-research-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  # Uncomment this complete block to run the FastAPI frontend/backend in Docker.
+  # backend:
+  #
+  #   # Build a local image from the Dockerfile in the repository root.
+  #   build: .
+  #
+  #   # Give the container a stable, recognizable name.
+  #   container_name: financial-research-backend
+  #
+  #   # Restart it automatically unless Docker or the user explicitly stops it.
+  #   restart: unless-stopped
+  #
+  #   # Start Qdrant before starting the backend container.
+  #   depends_on:
+  #     - qdrant
+  #
+  #   # Pass runtime configuration into the container from the existing env file.
+  #   # The file is not copied into the image by Dockerfile or .dockerignore.
+  #   env_file:
+  #     - backend/app/.env
+  #
+  #   # Override only the host value so the backend reaches Qdrant through
+  #   # Compose networking. "qdrant" is the service name declared above.
+  #   # DATA_DIR places uploads and SQLite state in a mountable container path.
+  #   environment:
+  #     QDRANT_HOST: qdrant
+  #     DATA_DIR: /app/data
+  #
+  #   # Publish the container's port 8000 only on the local host. Before exposing
+  #   # it beyond 127.0.0.1, configure APP_API_KEY and add deployment controls.
+  #   ports:
+  #     - "127.0.0.1:8000:8000"
+  #
+  #   # Persist application data outside the container. When the container is
+  #   # removed, uploads and job state remain in the local repository data folder.
+  #   volumes:
+  #     - ./data:/app/data
+
+volumes:
+  # Declare the named volume used by Qdrant so indexed vectors survive removal
+  # and recreation of the Qdrant container.
+  qdrant_storage:
