@@ -33,4 +33,6 @@ jobs:
       - name: Run tests
         env:
           PYTHONPATH: backend
+          OPENAI_API_KEY: test-key-not-a-real-secret
+          OPENAI_MODEL: test-model
         run: python -m unittest discover -s backend/tests -v
